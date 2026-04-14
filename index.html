@@ -1,228 +1,251 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demo Web para Consultorio Médico | DiSo Web Studio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Clinic — Medicina de Precisión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <img src="logo.png" class="nav-logo" alt="Logo del consultorio">
 
-            <button class="menu-toggle" aria-label="Abrir menú de navegación">
-                ☰
-            </button>
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
 
-            <ul class="nav-links">
-                <li><a href="#sobre-doctor">Doctor</a></li>
-                <li><a href="#perfil">Perfil</a></li>
-                <li><a href="#especialidades">Especialidades</a></li>
-                <li><a href="#testimonios">Opiniones</a></li>
-                <li><a href="#galeria">Consultorio</a></li>
-                <li><a href="#ubicacion">Ubicación</a></li>
-            </ul>
-        </nav>
-    </header>
+  <a href="https://wa.me/525500000000" class="wa-btn" id="waBtn" target="_blank" aria-label="WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>Agendar cita</span>
+  </a>
 
-    <main>
-        <section id="hero">
-            <div class="hero-content">
-                <img src="logo.png" class="hero-logo" alt="Logo del consultorio">
-                <p class="hero-subtitle">Atención médica profesional, cercana y confiable.</p>
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-mark"></div>
+        <span>The Clinic</span>
+      </a>
+      <div class="nav-links">
+        <a href="#especialidades" class="nl">Especialidades</a>
+        <a href="#doctor" class="nl">Dr. Ramírez</a>
+        <a href="#testimonios" class="nl">Pacientes</a>
+        <a href="#agendar" class="nl nl-cta">Agendar cita</a>
+      </div>
+      <button class="burger" id="burger"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mob-menu" id="mobMenu">
+    <a href="#especialidades" class="mml">Especialidades</a>
+    <a href="#doctor" class="mml">Dr. Ramírez</a>
+    <a href="#testimonios" class="mml">Pacientes</a>
+    <a href="#agendar" class="mml">Agendar</a>
+  </div>
 
-                <p style="max-width:700px; margin:0 auto 18px auto; color:rgba(255,255,255,0.88); font-size:14px; line-height:1.7;">
-                    Este sitio es un ejemplo de diseño web para consultorios médicos.
-                </p>
+  <main>
 
-                <div class="hero-actions">
-                    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20consultorio%20m%C3%A9dico%20para%20mi%20negocio" class="whatsapp-btn hero-btn" target="_blank" rel="noopener noreferrer">
-                        Quiero una página como esta
-                    </a>
-
-                    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20consultorio" class="call-btn" target="_blank" rel="noopener noreferrer">
-                        Pedir información
-                    </a>
-                </div>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-circles">
+        <div class="hbc c1"></div>
+        <div class="hbc c2"></div>
+        <div class="hbc c3"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-badge fade-el" style="--d:.2s">
+            <div class="hb-dot"></div>
+            Consultas disponibles hoy
+          </div>
+          <h1 class="hero-title fade-el" style="--d:.5s">
+            Tu salud,<br>en las mejores<br><em>manos.</em>
+          </h1>
+          <p class="hero-desc fade-el" style="--d:.9s">
+            Medicina interna de alta especialidad. Diagnóstico preciso, tratamiento personalizado y acompañamiento continuo en cada etapa de tu cuidado.
+          </p>
+          <div class="hero-ctas fade-el" style="--d:1.1s">
+            <a href="#agendar" class="btn-blue">Agendar primera consulta</a>
+            <a href="#especialidades" class="btn-ghost-blue">Ver especialidades</a>
+          </div>
+          <div class="hero-trust fade-el" style="--d:1.4s">
+            <div class="ht-item"><span class="ht-n">4,800+</span><span class="ht-l">Pacientes atendidos</span></div>
+            <div class="ht-sep"></div>
+            <div class="ht-item"><span class="ht-n">18</span><span class="ht-l">Años de experiencia</span></div>
+            <div class="ht-sep"></div>
+            <div class="ht-item"><span class="ht-n">99%</span><span class="ht-l">Satisfacción</span></div>
+          </div>
+        </div>
+        <div class="hero-right fade-el" style="--d:.4s">
+          <div class="hero-glass-card">
+            <div class="hgc-header">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=85&auto=format&fit=crop&crop=faces" alt="Dr. Ramírez" class="hgc-avatar">
+              <div>
+                <div class="hgc-name">Dr. Carlos Ramírez</div>
+                <div class="hgc-spec">Medicina Interna · UNAM</div>
+              </div>
             </div>
-        </section>
-
-        <section id="sobre-doctor" class="reveal">
-            <h2>Sobre el doctor</h2>
-            <p class="about-text">
-                El Dr. Juan Pérez ofrece atención médica profesional con enfoque en diagnóstico preciso,
-                seguimiento personalizado y trato humano. Su objetivo es brindar confianza y acompañamiento
-                a cada paciente en cada consulta.
-            </p>
-        </section>
-
-        <section id="perfil" class="reveal">
-            <h2>Perfil profesional</h2>
-
-            <div class="doctor-profile">
-                <div class="doctor-photo">
-                    <img src="image2.jpg" alt="Doctor en consulta" loading="lazy">
-                </div>
-
-                <div class="doctor-info">
-                    <h3>Dr. Juan Pérez</h3>
-                    <p class="doctor-role">Médico general</p>
-
-                    <p>
-                        Más de 10 años de experiencia brindando atención médica integral y seguimiento
-                        personalizado a pacientes de diferentes edades.
-                    </p>
-
-                    <ul class="doctor-highlights">
-                        <li>Atención médica integral</li>
-                        <li>Diagnóstico y tratamiento oportuno</li>
-                        <li>Enfoque preventivo y seguimiento clínico</li>
-                        <li>Consulta profesional con trato humano</li>
-                    </ul>
-                </div>
+            <div class="hgc-divider"></div>
+            <div class="hgc-next">
+              <span class="hgc-next-l">Próxima disponibilidad</span>
+              <span class="hgc-next-v">Hoy · 16:00 hrs</span>
             </div>
-        </section>
+            <a href="#agendar" class="btn-blue" style="width:100%;justify-content:center;margin-top:16px">Reservar este horario</a>
+            <div class="hgc-note">Consulta presencial o videollamada</div>
+          </div>
+          <div class="hero-float-tag">
+            <span class="hft-icon">✓</span>
+            <span>Sin tiempo de espera garantizado</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="especialidades" class="reveal">
-            <h2>Áreas de atención</h2>
-
-            <div class="services-container">
-                <div class="service-card">
-                    <div class="service-icon">🩺</div>
-                    <h3>Consulta general</h3>
-                    <p>Valoración médica integral para diferentes padecimientos.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">📋</div>
-                    <h3>Diagnóstico y tratamiento</h3>
-                    <p>Evaluación clínica y seguimiento según cada caso.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">💙</div>
-                    <h3>Control de enfermedades crónicas</h3>
-                    <p>Seguimiento médico para hipertensión, diabetes y más.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🛡️</div>
-                    <h3>Atención preventiva</h3>
-                    <p>Chequeos médicos y orientación para cuidado integral.</p>
-                </div>
+    <!-- ESPECIALIDADES BENTO -->
+    <section class="esp-sec" id="especialidades">
+      <div class="sec-wrap">
+        <div class="sec-head reveal">
+          <div class="eyebrow">Lo que ofrecemos</div>
+          <h2 class="sec-title">Especialidades</h2>
+          <p class="sec-desc">Atención integral con los más altos estándares de la medicina contemporánea.</p>
+        </div>
+        <div class="esp-bento">
+          <div class="eb eb-hero reveal">
+            <div class="eb-icon-wrap"><span class="eb-icon">♡</span></div>
+            <h3 class="eb-name">Cardiología<br>Preventiva</h3>
+            <p class="eb-desc">Evaluación cardiovascular completa, electrocardiograma, ecocardiograma y plan de prevención personalizado.</p>
+            <div class="eb-tag">Disponible</div>
+          </div>
+          <div class="eb reveal" style="--rd:.07s">
+            <div class="eb-icon-wrap eb-icon-sm"><span class="eb-icon">⚕</span></div>
+            <h3 class="eb-name-sm">Medicina Interna</h3>
+            <p class="eb-desc-sm">Diagnóstico integral y manejo de enfermedades crónicas.</p>
+          </div>
+          <div class="eb reveal" style="--rd:.12s">
+            <div class="eb-icon-wrap eb-icon-sm"><span class="eb-icon">◎</span></div>
+            <h3 class="eb-name-sm">Check-up Ejecutivo</h3>
+            <p class="eb-desc-sm">Evaluación completa en una sola visita. Resultados el mismo día.</p>
+          </div>
+          <div class="eb eb-blue reveal" style="--rd:.08s">
+            <div class="eb-stat-n">18+</div>
+            <div class="eb-stat-l">Años de experiencia<br>en práctica clínica</div>
+          </div>
+          <div class="eb reveal" style="--rd:.15s">
+            <div class="eb-icon-wrap eb-icon-sm"><span class="eb-icon">⟡</span></div>
+            <h3 class="eb-name-sm">Endocrinología</h3>
+            <p class="eb-desc-sm">Tiroides, diabetes, metabolismo. Tratamiento de precisión.</p>
+          </div>
+          <div class="eb eb-wide reveal" style="--rd:.1s">
+            <div class="eb-wide-in">
+              <div>
+                <div class="eb-icon-wrap eb-icon-sm"><span class="eb-icon">◈</span></div>
+                <h3 class="eb-name-sm">Salud Preventiva & Longevidad</h3>
+                <p class="eb-desc-sm">Programas personalizados basados en evidencia para maximizar tu calidad de vida a largo plazo.</p>
+              </div>
+              <div class="eb-wide-tag">Programa estrella</div>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="testimonios" class="reveal">
-            <h2>Opiniones de pacientes</h2>
-
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Excelente atención y explicación muy clara durante toda la consulta.</p>
-                    <span>— María G.</span>
-                </div>
-
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Muy profesional y atento. Me dio mucha confianza desde la primera visita.</p>
-                    <span>— Carlos R.</span>
-                </div>
-
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p>Consultorio muy limpio y atención rápida. Muy recomendable.</p>
-                    <span>— Laura P.</span>
-                </div>
+    <!-- DOCTOR -->
+    <section class="doc-sec" id="doctor">
+      <div class="sec-wrap">
+        <div class="doc-inner reveal">
+          <div class="doc-left">
+            <div class="doc-img-wrap">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=85&auto=format&fit=crop" alt="Dr. Ramírez" class="doc-img">
+              <div class="doc-img-glass">
+                <div class="dig-n">Dr. Carlos Ramírez</div>
+                <div class="dig-v">UNAM · Johns Hopkins</div>
+              </div>
             </div>
-        </section>
-
-        <section id="galeria" class="reveal">
-            <h2>Consultorio</h2>
-
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="image1.jpg" alt="Consultorio médico" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image2.jpg" alt="Atención médica profesional" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image1.jpg" alt="Espacio del consultorio" loading="lazy">
-                </div>
-
-                <div class="gallery-item">
-                    <img src="image2.jpg" alt="Consulta médica" loading="lazy">
-                </div>
+          </div>
+          <div class="doc-right">
+            <div class="eyebrow">Tu especialista</div>
+            <h2 class="doc-title">Medicina con<br><em>vocación humana.</em></h2>
+            <div class="doc-div"></div>
+            <p class="doc-text">Formado en la UNAM y con una maestría en Medicina Interna por Johns Hopkins University, el Dr. Ramírez combina el rigor científico más exigente con un enfoque profundamente humano hacia el cuidado del paciente.</p>
+            <p class="doc-text" style="margin-top:16px">Con más de 18 años de práctica clínica y más de 4,800 pacientes atendidos, es referente en medicina interna de alta especialidad en Ciudad de México.</p>
+            <div class="doc-certs">
+              <div class="dc-item"><span class="dc-i">✓</span><span>Certificado por el Consejo Mexicano de Medicina Interna</span></div>
+              <div class="dc-item"><span class="dc-i">✓</span><span>Fellow de la American College of Physicians</span></div>
+              <div class="dc-item"><span class="dc-i">✓</span><span>Investigador nivel II, SNI</span></div>
+              <div class="dc-item"><span class="dc-i">✓</span><span>Fundador y Director de The Clinic CDMX</span></div>
             </div>
-        </section>
+            <a href="#agendar" class="btn-blue" style="margin-top:36px;display:inline-flex">Agendar con el Dr. Ramírez</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section id="horarios" class="reveal">
-            <h2>Horarios de atención</h2>
+    <!-- TESTIMONIOS -->
+    <section class="test-sec" id="testimonios">
+      <div class="sec-wrap">
+        <div class="sec-head reveal"><div class="eyebrow">Testimonios</div><h2 class="sec-title">Lo que dicen<br>nuestros pacientes</h2></div>
+        <div class="test-grid">
+          <div class="tcard reveal">
+            <div class="tcard-stars">★★★★★</div>
+            <p class="tcard-text">"El Dr. Ramírez no solo diagnosticó correctamente lo que otros médicos no pudieron ver en meses. También se tomó el tiempo para explicarme todo con calma. Cambió mi vida."</p>
+            <div class="tcard-author"><div class="tca-avatar">MG</div><div><div class="tca-name">María González</div><div class="tca-spec">Paciente desde 2021</div></div></div>
+          </div>
+          <div class="tcard reveal" style="--rd:.1s">
+            <div class="tcard-stars">★★★★★</div>
+            <p class="tcard-text">"La atención en The Clinic es incomparable. Desde la recepción hasta la consulta, todo está pensado para que el paciente se sienta tranquilo y en las mejores manos posibles."</p>
+            <div class="tcard-author"><div class="tca-avatar">JR</div><div><div class="tca-name">Jorge Reyes</div><div class="tca-spec">Check-up ejecutivo</div></div></div>
+          </div>
+          <div class="tcard reveal" style="--rd:.2s">
+            <div class="tcard-stars">★★★★★</div>
+            <p class="tcard-text">"Después de años con diabetes mal controlada, el Dr. Ramírez diseñó un protocolo que en 6 meses transformó completamente mis niveles. Resultados que no esperaba."</p>
+            <div class="tcard-author"><div class="tca-avatar">AL</div><div><div class="tca-name">Ana López</div><div class="tca-spec">Endocrinología</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="schedule-card">
-                <p><strong>Lunes a Viernes</strong></p>
-                <p>9:00 AM – 6:00 PM</p>
-                <p><strong>Sábado</strong></p>
-                <p>9:00 AM – 2:00 PM</p>
+    <!-- AGENDAR -->
+    <section class="agenda-sec" id="agendar">
+      <div class="sec-wrap">
+        <div class="agenda-inner reveal">
+          <div class="agenda-left">
+            <div class="eyebrow">Agenda tu cita</div>
+            <h2 class="agenda-title">Tu primera consulta,<br><em>sin esperas.</em></h2>
+            <p class="agenda-desc">Consultas presenciales y por videollamada. Confirma tu espacio en menos de 2 horas.</p>
+            <div class="agenda-info">
+              <div class="ai"><span class="ai-l">Clínica</span><span class="ai-v">Masaryk 123, Polanco, CDMX</span></div>
+              <div class="ai"><span class="ai-l">Horario</span><span class="ai-v">Lun – Vie · 8:00 – 19:00</span></div>
+              <div class="ai"><span class="ai-l">Teléfono</span><span class="ai-v">+52 55 0000 0000</span></div>
             </div>
-        </section>
-
-        <section id="ubicacion" class="reveal">
-            <h2>Ubicación</h2>
-            <p>Av. Reforma 123, Ciudad de México</p>
-            <p>Consulta con cita previa</p>
-
-            <div class="contact-buttons">
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20consultorio%20m%C3%A9dico%20para%20mi%20negocio" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-                    Quiero una página como esta
-                </a>
-
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20consultorio" class="call-btn" target="_blank" rel="noopener noreferrer">
-                    Pedir información
-                </a>
+          </div>
+          <div class="agenda-right">
+            <div class="agenda-form-glass">
+              <div class="afg-head">Solicitar cita</div>
+              <form id="agForm">
+                <div class="fg-row">
+                  <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre completo"></div>
+                  <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+52 55 0000 0000"></div>
+                </div>
+                <div class="fg"><label>Especialidad</label>
+                  <select><option value="">Selecciona</option><option>Medicina Interna</option><option>Cardiología Preventiva</option><option>Check-up Ejecutivo</option><option>Endocrinología</option><option>Longevidad</option></select>
+                </div>
+                <div class="fg-row">
+                  <div class="fg"><label>Modalidad</label><select><option>Presencial</option><option>Videollamada</option></select></div>
+                  <div class="fg"><label>Fecha</label><input type="date"></div>
+                </div>
+                <button type="submit" class="btn-blue btn-blue-full">Confirmar cita →</button>
+              </form>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.123456789!2d-99.1677!3d19.4326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f8b123456789%3A0x123456789abcdef!2sMexico%20City!5e0!3m2!1ses!2smx!4v0000000000000"
-                width="100%"
-                height="300"
-                style="border: 0; border-radius: 10px;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </section>
+  </main>
 
-        <section id="final-cta" class="reveal">
-            <h2>¿Quieres una página así para tu consultorio?</h2>
-            <p>Te ayudamos a tener una web profesional, moderna y optimizada para generar confianza en tus pacientes.</p>
+  <footer class="footer">
+    <div class="fi"><div class="footer-logo"><div class="logo-mark" style="width:18px;height:18px"></div><span>The Clinic</span></div><div class="flinks"><a href="#especialidades">Especialidades</a><a href="#doctor">Dr. Ramírez</a><a href="#agendar">Agendar</a></div><div class="fc">© 2026 The Clinic · Medicina de Precisión · CDMX</div></div>
+  </footer>
 
-            <div class="hero-actions">
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20consultorio%20m%C3%A9dico%20para%20mi%20negocio" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-                    Solicitar página
-                </a>
-
-                <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20consultorio" class="call-btn" target="_blank" rel="noopener noreferrer">
-                    Pedir información
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Demo de diseño web para consultorio médico · DiSo Web Studio</p>
-    </footer>
-
-    <a href="https://wa.me/5215525051050?text=Hola,%20quiero%20una%20p%C3%A1gina%20web%20como%20este%20demo%20de%20consultorio%20m%C3%A9dico%20para%20mi%20negocio" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
-        💬
-    </a>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
